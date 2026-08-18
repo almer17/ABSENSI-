@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Absensi Online</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f2f5f9;
+            color: #222;
+        }
+
+        /* =========================
+           LOGIN
+        ========================= */
+
+        #loginPage {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #315c9b,
+                    #4e8bd8
+                );
+
+            padding: 20px;
+        }
+
+        .login-box {
+            width: 400px;
+            max-width: 100%;
+
+            background: white;
+
+            padding: 35px;
+
+            border-radius: 18px;
+
+            box-shadow:
+                0 15px 40px
+                rgba(0,0,0,0.2);
+        }
+
+        .logo {
+            width: 75px;
+            height: 75px;
+
+            background: #315c9b;
+
+            color: white;
+
+            border-radius: 50%;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            margin: auto;
+            margin-bottom: 15px;
+
+            font-size: 35px;
+        }
+
+        .login-box h1 {
+            text-align: center;
+            color: #315c9b;
+            margin-bottom: 8px;
+        }
+
+        .login-box > p {
+            text-align: center;
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        input,
+        select {
+            width: 100%;
+
+            padding: 12px;
+
+            border: 1px solid #ccc;
+
+            border-radius: 8px;
+
+            font-size: 14px;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+
+            border-color: #315c9b;
+
+            box-shadow:
+                0 0 0 2px
+                rgba(49,92,155,0.1);
+        }
+
+        .login-button {
+            width: 100%;
+
+            padding: 13px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            background: #315c9b;
+
+            color: white;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+        .login-button:hover {
+            background: #244a80;
+        }
+
+        .login-info {
+            margin-top: 20px;
+
+            padding: 12px;
+
+            background: #eef5ff;
+
+            border-radius: 8px;
+
+            font-size: 12px;
+
+            line-height: 1.7;
+        }
+
+        /* =========================
+           APPLICATION
+        ========================= */
+
+        #app {
+            display: none;
+            min-height: 100vh;
+        }
+
+        header {
+            background: #315c9b;
+
+            color: white;
+
+            padding: 15px 25px;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+        }
+
+        .header-title {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .user-area {
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+        }
+
+        .logout-button {
+            width: auto;
+
+            padding: 8px 15px;
+
+            background: #dc3545;
+
+            border: none;
+
+            border-radius: 7px;
+
+            color: white;
+
+            cursor: pointer;
+        }
+
+        .logout-button:hover {
+            background: #b52a37;
+        }
+
+        .container {
+            max-width: 1200px;
+
+            margin: auto;
+
+            padding: 25px;
+        }
+
+        /* =========================
+           NAVIGATION
+        ========================= */
+
+        .nav {
+            background: white;
+
+            padding: 10px;
+
+            border-radius: 10px;
+
+            margin-bottom: 20px;
+
+            display: flex;
+
+            gap: 10px;
+
+            flex-wrap: wrap;
+
+            box-shadow:
+                0 2px 8px
+                rgba(0,0,0,0.08);
+        }
+
+        .nav button {
+            width: auto;
+
+            padding: 10px 18px;
+
+            border: none;
+
+            border-radius: 7px;
+
+            background: #e8edf4;
+
+            color: #333;
+
+            cursor: pointer;
+
+            font-weight: bold;
+        }
+
+        .nav button:hover,
+        .nav button.active {
+            background: #315c9b;
+
+            color: white;
+        }
+
+        /* =========================
+           PAGE
+        ========================= */
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .card {
+            background: white;
+
+            padding: 25px;
+
+            border-radius: 12px;
+
+            margin-bottom: 20px;
+
+            box-shadow:
+                0 2px 8px
+                rgba(0,0,0,0.08);
+        }
+
+        .card h2 {
+            color: #315c9b;
+
+            margin-bottom: 18px;
+        }
+
+        /* =========================
+           DASHBOARD
+        ========================= */
+
+        .welcome-box {
+            background:
+                linear-gradient(
+                    135deg,
+                    #315c9b,
+                    #4e8bd8
+                );
+
+            color: white;
+
+            border-radius: 12px;
+
+            padding: 25px;
+
+            margin-bottom: 20px;
+        }
+
+        .welcome-box h2 {
+            color: white;
+            margin-bottom: 8px;
+        }
+
+        .stats {
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 15px;
+        }
+
+        .stat {
+            padding: 20px;
+
+            border-radius: 12px;
+
+            color: white;
+        }
+
+        .stat h3 {
+            font-size: 32px;
+
+            margin-top: 10px;
+        }
+
+        .stat-hadir {
+            background: #28a745;
+        }
+
+        .stat-izin {
+            background: #ffc107;
+
+            color: #222;
+        }
+
+        .stat-sakit {
+            background: #17a2b8;
+        }
+
+        .stat-alpa {
+            background: #dc3545;
+        }
+
+        /* =========================
+           BUTTON
+        ========================= */
+
+        .primary-button {
+            width: 100%;
+
+            padding: 12px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            background: #315c9b;
+
+            color: white;
+
+            cursor: pointer;
+
+            font-weight: bold;
+        }
+
+        .primary-button:hover {
+            background: #244a80;
+        }
+
+        /* =========================
+           PHOTO
+        ========================= */
+
+        .photo-input {
+            border: 1px dashed #aaa;
+
+            padding: 10px;
+
+            background: #fafafa;
+        }
+
+        .photo-preview {
+            width: 200px;
+            height: 200px;
+
+            margin-top: 12px;
+
+            border: 2px dashed #aaa;
+
+            border-radius: 10px;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            overflow: hidden;
+
+            background: #f5f5f5;
+
+            color: #777;
+
+            text-align: center;
+        }
+
+        .photo-preview img {
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+        }
+
+        .photo-info {
+            display: block;
+
+            margin-top: 7px;
+
+            color: #777;
+
+            font-size: 12px;
+        }
+
+        /* =========================
+           TABLE
+        ========================= */
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+
+            border-collapse: collapse;
+
+            min-width: 850px;
+        }
+
+        th,
+        td {
+            padding: 10px;
+
+            border-bottom:
+                1px solid #ddd;
+
+            text-align: left;
+        }
+
+        th {
+            background: #315c9b;
+
+            color: white;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        .attendance-photo {
+            width: 60px;
+            height: 60px;
+
+            object-fit: cover;
+
+            border-radius: 7px;
+
+            cursor: pointer;
+        }
+
+        .status {
+            display: inline-block;
+
+            padding: 5px 9px;
+
+            border-radius: 5px;
+
+            font-size: 12px;
+
+            font-weight: bold;
+        }
+
+        .status-Hadir {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-Izin {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-Sakit {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .status-Alpa {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .delete-button {
+            width: auto;
+
+            padding: 7px 10px;
+
+            background: #dc3545;
+
+            border: none;
+
+            color: white;
+
+            border-radius: 5px;
+
+            cursor: pointer;
+        }
+
+        /* =========================
+           FILTER
+        ========================= */
+
+        .filter-area {
+            display: grid;
+
+            grid-template-columns:
+                2fr 1fr 1fr auto;
+
+            gap: 10px;
+
+            margin-bottom: 15px;
+        }
+
+        .small-button {
+            width: auto;
+
+            padding: 10px 15px;
+
+            border: none;
+
+            border-radius: 7px;
+
+            color: white;
+
+            cursor: pointer;
+        }
+
+        .reset-button {
+            background: #6c757d;
+        }
+
+        .export-button {
+            background: #198754;
+        }
+
+        /* =========================
+           MODAL FOTO
+        ========================= */
+
+        .modal {
+            display: none;
+
+            position: fixed;
+
+            z-index: 999;
+
+            left: 0;
+            top: 0;
+
+            width: 100%;
+            height: 100%;
+
+            background:
+                rgba(0,0,0,0.8);
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 20px;
+        }
+
+        .modal img {
+            max-width: 90%;
+
+            max-height: 85%;
+
+            border-radius: 10px;
+        }
+
+        .close-modal {
+            position: absolute;
+
+            top: 20px;
+            right: 25px;
+
+            color: white;
+
+            font-size: 35px;
+
+            cursor: pointer;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 850px) {
+
+            .stats {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            .filter-area {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                flex-direction: column;
+
+                gap: 10px;
+
+                text-align: center;
+            }
+
+        }
+
+        @media (max-width: 500px) {
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 15px;
+            }
+
+            .card {
+                padding: 18px;
+            }
+
+            .login-box {
+                padding: 25px;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     LOGIN PAGE
+===================================================== -->
+
+<section id="loginPage">
+
+    <div class="login-box">
+
+        <div class="logo">
+            📋
+        </div>
+
+        <h1>
+            Absensi Online
+        </h1>
+
+        <p>
+            Sistem Absensi Sekolah
+        </p>
+
+
+        <div class="form-group">
+
+            <label for="username">
+                Username
+            </label>
+
+            <input
+                type="text"
+                id="username"
+                placeholder="Masukkan username"
+                autocomplete="username">
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label for="password">
+                Password
+            </label>
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Masukkan password"
+                autocomplete="current-password">
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label for="role">
+                Login Sebagai
+            </label>
+
+            <select id="role">
+
+                <option value="murid">
+                    Murid
+                </option>
+
+                <option value="guru">
+                    Guru
+                </option>
+
+                <option value="admin">
+                    Admin
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <button
+            class="login-button"
+            onclick="login()">
+
+            Login
+
+        </button>
+
+
+        <div class="login-info">
+
+            <b>AKUN DEMO</b>
+
+            <br>
+
+            👨‍🎓 Murid:
+            <b>murid</b> /
+            <b>murid123</b>
+
+            <br>
+
+            👨‍🏫 Guru:
+            <b>guru</b> /
+            <b>guru123</b>
+
+            <br>
+
+            👨‍💼 Admin:
+            <b>admin</b> /
+            <b>admin123</b>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     APPLICATION
+===================================================== -->
+
+<section id="app">
+
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="header-title">
+            📋 Absensi Online
+        </div>
+
+
+        <div class="user-area">
+
+            <span id="currentUser">
+                User
+            </span>
+
+            <button
+                class="logout-button"
+                onclick="logout()">
+
+                Logout
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+
+    <div class="container">
+
+
+        <!-- NAVIGATION -->
+
+        <div class="nav">
+
+            <button
+                id="dashboardNav"
+                class="active"
+                onclick="
+                    showPage(
+                        'dashboardPage',
+                        this
+                    )
+                ">
+
+                🏠 Dashboard
+
+            </button>
+
+
+            <!-- HANYA MURID -->
+
+            <button
+                id="attendanceNav"
+                onclick="
+                    showPage(
+                        'attendancePage',
+                        this
+                    )
+                ">
+
+                📝 Absensi
+
+            </button>
+
+
+            <!-- GURU DAN ADMIN -->
+
+            <button
+                id="reportNav"
+                onclick="
+                    showPage(
+                        'reportPage',
+                        this
+                    )
+                ">
+
+                📊 Laporan
+
+            </button>
+
+        </div>
+
+
+
+        <!-- =================================================
+             DASHBOARD
+        ================================================== -->
+
+        <div
+            id="dashboardPage"
+            class="page active">
+
+
+            <div class="welcome-box">
+
+                <h2>
+                    Selamat Datang 👋
+                </h2>
+
+                <p>
+                    Selamat datang di Sistem
+                    Absensi Online Sekolah.
+                </p>
+
+            </div>
+
+
+            <div class="stats">
+
+
+                <div class="stat stat-hadir">
+
+                    <div>
+                        Jumlah Hadir
+                    </div>
+
+                    <h3 id="totalHadir">
+                        0
+                    </h3>
+
+                </div>
+
+
+                <div class="stat stat-izin">
+
+                    <div>
+                        Jumlah Izin
+                    </div>
+
+                    <h3 id="totalIzin">
+                        0
+                    </h3>
+
+                </div>
+
+
+                <div class="stat stat-sakit">
+
+                    <div>
+                        Jumlah Sakit
+                    </div>
+
+                    <h3 id="totalSakit">
+                        0
+                    </h3>
+
+                </div>
+
+
+                <div class="stat stat-alpa">
+
+                    <div>
+                        Jumlah Alpa
+                    </div>
+
+                    <h3 id="totalAlpa">
+                        0
+                    </h3>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             FORM ABSENSI
+             HANYA MUNCUL UNTUK MURID
+        ================================================== -->
+
+        <div
+            id="attendancePage"
+            class="page">
+
+
+            <div class="card">
+
+                <h2>
+                    📝 Form Absensi
+                </h2>
+
+
+                <div class="form-group">
+
+                    <label for="nama">
+                        Nama Lengkap
+                    </label>
+
+                    <input
+                        type="text"
+                        id="nama"
+                        placeholder="Masukkan nama lengkap">
+
+                </div>
+
+
+
+                <div class="form-group">
+
+                    <label for="kelas">
+                        Kelas
+                    </label>
+
+                    <select id="kelas">
+
+                        <option value="">
+                            -- Pilih Kelas --
+                        </option>
+
+                        <option value="X TJKT 1">
+                            X TJKT 1
+                        </option>
+
+                        <option value="X TJKT 2">
+                            X TJKT 2
+                        </option>
+
+                        <option value="X TJKT 3">
+                            X TJKT 3
+                        </option>
+
+                        <option value="XI TJKT 1">
+                            XI TJKT 1
+                        </option>
+
+                        <option value="XI TJKT 2">
+                            XI TJKT 2
+                        </option>
+
+                        <option value="XI TJKT 3">
+                            XI TJKT 3
+                        </option>
+
+                        <option value="XII TJKT 1">
+                            XII TJKT 1
+                        </option>
+
+                        <option value="XII TJKT 2">
+                            XII TJKT 2
+                        </option>
+
+                        <option value="XII TJKT 3">
+                            XII TJKT 3
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <div class="form-group">
+
+                    <label for="status">
+                        Status Kehadiran
+                    </label>
+
+                    <select id="status">
+
+                        <option value="Hadir">
+                            Hadir
+                        </option>
+
+                        <option value="Izin">
+                            Izin
+                        </option>
+
+                        <option value="Sakit">
+                            Sakit
+                        </option>
+
+                        <option value="Alpa">
+                            Alpa
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <!-- FOTO -->
+
+                <div class="form-group">
+
+                    <label for="foto">
+                        📷 Foto Kehadiran
+                    </label>
+
+
+                    <input
+                        type="file"
+      
